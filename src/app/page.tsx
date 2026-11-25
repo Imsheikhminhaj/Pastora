@@ -1,324 +1,200 @@
+import { Cormorant_Garamond } from "next/font/google";
 
-"use client";
+const serif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+});
 
-import { useState } from "react";
-import {
-  Search,
-  MapPin,
-  Navigation,
-  GraduationCap,
-  Coffee,
-  Building2,
-  BookOpen,
-  Hospital,
-  Home,
-  Menu,
-  LocateFixed,
-  ArrowUpRight,
-  X,
-} from "lucide-react";
-import dynamic from "next/dynamic";
+/* Put your statue / gallery photo in /public and point to it here.
+   Best results: a dark, moody photo with the subject on the right half. */
+const HERO_IMAGE = "/hero-statue.jpg";
 
-const CampusMap = dynamic(
-  () => import("@/components/CampusMap"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="h-[450px] md:h-[570px] flex items-center justify-center bg-slate-100">
-        Loading campus map...
-      </div>
-    ),
+const gold = "#d9ad6f";
+
+const features = [
+  { title: "Scan", text: "Point your camera at an exhibit", icon: "phone" },
+  { title: "Discover", text: "Get historical insights, media and context", icon: "layers" },
+  { title: "Explore", text: "View 3D reconstructions and related collections", icon: "cube" },
+];
+
+const links = ["Home", "Explore", "AR Guide", "Collections", "About"];
+
+function Icon({ name, size = 22 }) {
+  const p = {
+    width: size, height: size, viewBox: "0 0 24 24", fill: "none",
+    stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round",
+    "aria-hidden": true,
+  };
+  switch (name) {
+    case "museum":
+      return (<svg {...p}><path d="M3 9l9-5 9 5H3zM5 9v8M9 9v8M15 9v8M19 9v8M3 20h18M4 17h16" /></svg>);
+    case "phone":
+      return (<svg {...p}><rect x="7" y="2.5" width="10" height="19" rx="2.2" /><path d="M11 18.5h2" /></svg>);
+    case "scan":
+      return (<svg {...p}><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3" /><circle cx="12" cy="12" r="2.2" /></svg>);
+    case "play":
+      return (<svg {...p} fill="currentColor" stroke="none"><path d="M7 4.5v15l12-7.5z" /></svg>);
+    case "layers":
+      return (<svg {...p}><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5" /></svg>);
+    case "cube":
+      return (<svg {...p}><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2L12 2.5zM3.5 7.2L12 12l8.5-4.8M12 12v9.5" /></svg>);
+    case "chevron":
+      return (<svg {...p}><path d="M9 5l7 7-7 7" /></svg>);
+    default:
+      return null;
   }
-);
+}
 
-const categories = [
-  { name: "Academic Blocks", icon: Building2 },
-  { name: "Hostels", icon: Home },
-  { name: "Library", icon: BookOpen },
-  { name: "Food Courts", icon: Coffee },
-  { name: "Medical", icon: Hospital },
-];
-
-const places = [
-  { name: "Central Library", category: "Library", query: "Central Library LPU Phagwara" },
-  { name: "Block 30 - Admissions", category: "Academic Blocks", query: "Block 30 LPU Phagwara" },
-  { name: "Boys Hostel 1", category: "Hostels", query: "Boys Hostel 1 LPU Phagwara" },
-  { name: "Uni Mall", category: "Food Courts", query: "Uni Mall LPU Phagwara" },
-  { name: "Uni Hospital", category: "Medical", query: "Uni Hospital LPU Phagwara" },
-  { name: "Shanti Devi Mittal Auditorium", category: "Academic Blocks", query: "Shanti Devi Mittal Auditorium LPU" },
-];
-
-export default function HomePage() {
-  const [search, setSearch] = useState("");
-  const [destination, setDestination] = useState("");
-  const [start, setStart] = useState("");
-  const [category, setCategory] = useState("All");
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const filteredPlaces = places.filter((place) => {
-    const matchesSearch = place.name.toLowerCase().includes(search.toLowerCase());
-    const matchesCategory = category === "All" || place.category === category;
-    return matchesSearch && matchesCategory;
-  });
-
+export default function Hero() {
   return (
-    <main className="min-h-screen bg-[#f5f6f8] text-slate-900">
+    <section
+      className={`${serif.className} relative isolate flex min-h-screen flex-col overflow-hidden bg-[#0b0a08] text-[#f4ede0]`}
+    >
+      <style>{`
+        a:focus-visible, button:focus-visible { outline: 2px solid ${gold}; outline-offset: 4px; }
+        @keyframes scan-sweep { 0%, 100% { top: 6%; opacity: 0; } 15%, 85% { opacity: .9; } 50% { top: 92%; } }
+        @keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .scan-line { animation: scan-sweep 4.5s ease-in-out infinite; }
+        .hero-in { animation: hero-in 1s cubic-bezier(.2,.7,.2,1) both; }
+        @media (prefers-reduced-motion: reduce) { .scan-line, .hero-in { animation: none; } }
+      `}</style>
 
-      {/* Navbar */}
-      <nav className="h-[76px] bg-white border-b border-slate-200 px-5 md:px-12 flex items-center justify-between relative z-[1000]">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-red-700 text-white flex items-center justify-center">
-            <GraduationCap size={26} />
-          </div>
-          <div>
-            <h1 className="font-extrabold text-xl tracking-tight">
-              LPU<span className="text-red-700">Navigator</span>
-            </h1>
-            <p className="text-[10px] text-slate-500 tracking-[2px] uppercase">
-              Campus Navigation
-            </p>
-          </div>
-        </div>
+      {/* Background photo with warm gallery-light fallback */}
+      <div
+        className="absolute inset-0 -z-30 bg-cover bg-[position:70%_center]"
+        style={{
+          backgroundImage: `url('/hero.jpeg'), radial-gradient(ellipse at 72% 40%, #5a4328 0%, #21190f 38%, #0b0a08 75%)`,
+        }}
+      />
+      {/* Dark wash from the left so the text stays legible */}
+      <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,#0b0a08_0%,rgba(11,10,8,.92)_32%,rgba(11,10,8,.35)_62%,rgba(11,10,8,.1)_100%)]" />
+      <div className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(11,10,8,.85)_0%,transparent_22%,transparent_60%,rgba(11,10,8,.95)_100%)]" />
+      {/* Light beam from the upper right */}
+      <div className="pointer-events-none absolute -right-20 -top-24 -z-10 hidden h-[130%] w-[34%] rotate-[24deg] bg-[linear-gradient(180deg,rgba(255,226,170,.22),rgba(255,226,170,0)_75%)] blur-2xl md:block" />
 
-        <div className="hidden md:flex gap-8 items-center text-sm font-medium">
-          <a href="#explore" className="hover:text-red-700">Explore</a>
-          <a href="#map" className="hover:text-red-700">Campus Map</a>
-          <a href="#about" className="hover:text-red-700">About</a>
-        </div>
+      {/* Navigation */}
+      <header className="relative z-10 flex items-center justify-between border-b border-white/10 px-6 py-5 md:px-[5.5%]">
+        <a href="#" className="flex items-center gap-4">
+          <span style={{ color: gold }}><Icon name="museum" size={38} /></span>
+          <span className="text-[28px] font-medium tracking-[0.06em]">MuseumVerse</span>
+        </a>
 
-        <button
-          className="md:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-
-        {menuOpen && (
-          <div className="absolute top-full left-0 w-full bg-white shadow-lg p-5 flex flex-col gap-4 md:hidden">
-            <a href="#explore" onClick={() => setMenuOpen(false)}>Explore</a>
-            <a href="#map" onClick={() => setMenuOpen(false)}>Campus Map</a>
-            <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          </div>
-        )}
-      </nav>
-
-      {/* Hero */}
-      <section className="bg-[#171b27] text-white px-5 md:px-16 py-14 md:py-20">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <span className="text-red-400 text-xs tracking-[3px] font-bold uppercase">
-              Lovely Professional University
-            </span>
-
-            <h2 className="text-4xl md:text-6xl font-bold leading-tight mt-5">
-              Your Campus.
-              <br />
-              Your <span className="text-red-400">Direction.</span>
-            </h2>
-
-            <p className="text-slate-300 mt-6 max-w-lg leading-7">
-              Explore LPU with ease. Discover academic blocks, hostels,
-              libraries, food courts and everything around your campus.
-            </p>
-
+        <nav className="hidden items-center gap-12 text-[19px] md:flex" aria-label="Primary">
+          {links.map((l, i) => (
             <a
-              href="#map"
-              className="inline-flex items-center gap-2 mt-8 bg-red-700 hover:bg-red-800 px-6 py-3 rounded-xl font-semibold transition"
+              key={l}
+              href="#"
+              aria-current={i === 0 ? "page" : undefined}
+              className={`relative py-6 transition hover:text-[#d9ad6f] ${i === 0 ? "text-[#d9ad6f]" : "text-[#f4ede0]/90"}`}
             >
-              Explore Campus <ArrowUpRight size={18} />
+              {l}
+              {i === 0 && <span className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-[#d9ad6f]" />}
+            </a>
+          ))}
+        </nav>
+
+        <a
+          href="#"
+          className="flex items-center gap-2.5 rounded-full border px-6 py-3 text-[18px] transition hover:bg-[#d9ad6f] hover:text-[#0b0a08]"
+          style={{ borderColor: gold, color: gold }}
+        >
+          <Icon name="phone" size={18} />
+          <span className="hidden sm:inline">Get the Guide</span>
+        </a>
+      </header>
+
+      {/* Main */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1800px] flex-1 items-center px-6 py-16 md:px-[5.5%]">
+        <div className="hero-in max-w-[760px]">
+          <p className="flex items-center gap-5 text-[15px] uppercase tracking-[0.42em]" style={{ color: gold }}>
+            <span className="h-px w-10 bg-current opacity-70" />
+            <span>Your smart museum companion</span>
+            <span className="hidden h-px w-20 bg-current opacity-70 sm:block" />
+          </p>
+
+          <h1 className="mt-10 text-[64px] font-medium leading-[1.02] tracking-[-0.01em] sm:text-[88px] lg:text-[112px]">
+            Scan <span style={{ color: gold }}>·</span> Discover <span style={{ color: gold }}>·</span>
+            <br />
+            <span
+              className="bg-clip-text italic text-transparent"
+              style={{ backgroundImage: "linear-gradient(180deg,#f0cf9a 0%,#c4944f 100%)" }}
+            >
+              Experience
+            </span>
+          </h1>
+
+          <p className="mt-9 max-w-[560px] text-[22px] leading-[1.45] text-[#f4ede0]/85">
+            Turn every exhibit into an interactive story. Scan artifacts, uncover their
+            history, explore multimedia, and even view 3D reconstructions — all in one place.
+          </p>
+
+          <div className="mt-12 flex flex-wrap gap-5">
+            <a
+              href="#"
+              className="flex items-center gap-3 rounded-full px-9 py-[18px] text-[21px] font-medium text-[#1a130a] shadow-[0_10px_40px_-10px_rgba(217,173,111,.6)] transition hover:brightness-110"
+              style={{ backgroundImage: "linear-gradient(180deg,#ebc690,#c99a58)" }}
+            >
+              <Icon name="scan" size={24} />
+              Start Scanning
+            </a>
+            <a
+              href="#"
+              className="flex items-center gap-3 rounded-full border border-[#d9ad6f]/70 bg-black/30 px-9 py-[18px] text-[21px] backdrop-blur transition hover:bg-[#d9ad6f]/15"
+            >
+              <span style={{ color: gold }}><Icon name="play" size={18} /></span>
+              See How It Works
             </a>
           </div>
+        </div>
 
-          <div className="rounded-3xl overflow-hidden border border-white/10 bg-white/5 p-3">
-            <div className="rounded-2xl bg-gradient-to-br from-red-900 via-slate-800 to-slate-950 p-8 md:p-12 min-h-[250px] flex flex-col justify-between">
-              <MapPin size={42} className="text-red-400" />
-              <div>
-                <p className="text-3xl font-bold">One Campus.</p>
-                <p className="text-3xl font-bold text-red-400">Every Destination.</p>
-                <p className="text-sm text-slate-300 mt-3">
-                  Phagwara, Punjab, India
-                </p>
-              </div>
-            </div>
+        {/* Scan frame, arc and exhibit card. Nudge the percentages to fit your photo. */}
+        <div className="pointer-events-none absolute right-[3%] top-[12%] hidden h-[64%] w-[48%] lg:block" aria-hidden="true">
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+            <path d="M8 100 C 8 40, 40 2, 66 2 C 90 2, 100 30, 100 62" stroke={gold} strokeOpacity=".4" strokeWidth=".25" vectorEffect="non-scaling-stroke" />
+          </svg>
+
+          <div className="absolute left-[18%] top-[22%] h-[56%] w-[36%]">
+            {["left-0 top-0 border-l-2 border-t-2 rounded-tl-3xl", "right-0 top-0 border-r-2 border-t-2 rounded-tr-3xl", "left-0 bottom-0 border-l-2 border-b-2 rounded-bl-3xl", "right-0 bottom-0 border-r-2 border-b-2 rounded-br-3xl"].map((c) => (
+              <span key={c} className={`absolute h-[22%] w-[22%] border-[#f4ede0]/85 ${c}`} />
+            ))}
+            <span className="scan-line absolute inset-x-[6%] h-px bg-gradient-to-r from-transparent via-[#f0cf9a] to-transparent" />
           </div>
         </div>
-      </section>
 
-      {/* Search and map */}
-      <section id="map" className="max-w-7xl mx-auto px-4 md:px-8 py-12">
-        <div className="mb-8">
-          <p className="text-red-700 text-xs font-bold tracking-[3px] uppercase">
-            Find your way
-          </p>
-          <h2 className="text-3xl font-bold mt-2">Where do you want to go?</h2>
-          <p className="text-slate-500 mt-2">
-            Search a campus destination and explore the map.
-          </p>
-        </div>
+        <a
+          href="#"
+          className="absolute right-[3%] top-[40%] hidden w-[300px] items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.07] p-3.5 pr-5 shadow-2xl backdrop-blur-xl transition hover:bg-white/[0.12] lg:flex"
+        >
+          <span
+            className="h-[62px] w-[62px] shrink-0 rounded-lg bg-cover bg-[position:78%_20%]"
+            style={{ backgroundImage: `url('${HERO_IMAGE}'), linear-gradient(135deg,#6b5233,#2a1f12)`, backgroundSize: "340%" }}
+          />
+          <span className="flex-1">
+            <span className="block text-[22px] italic leading-tight">Apollo Belvedere</span>
+            <span className="mt-1 block text-[15px] text-[#f4ede0]/70">Greek, 2nd Century BCE</span>
+          </span>
+          <Icon name="chevron" size={20} />
+        </a>
+      </div>
 
-        <div className="grid lg:grid-cols-[350px_1fr] gap-5">
-
-          {/* Sidebar */}
-          <aside className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div className="relative">
-              <Search className="absolute left-4 top-4 text-slate-400" size={19} />
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search blocks, hostels..."
-                className="w-full pl-12 pr-4 py-4 rounded-xl bg-slate-100 outline-none focus:ring-2 focus:ring-red-500 text-sm"
-              />
-            </div>
-
-            <div className="mt-6">
-              <h3 className="font-bold text-sm mb-3">Explore Categories</h3>
-              <div className="flex flex-wrap gap-2">
-                {["All", ...categories.map((c) => c.name)].map((item) => (
-                  <button
-                    key={item}
-                    onClick={() => setCategory(item)}
-                    className={`px-3 py-2 rounded-lg text-xs font-semibold transition ${
-                      category === item
-                        ? "bg-red-700 text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                    }`}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-7">
-              <h3 className="font-bold text-sm mb-4">
-                Popular Destinations
-              </h3>
-
-              <div className="space-y-2">
-                {filteredPlaces.map((place) => (
-                  <button
-                    key={place.name}
-                    onClick={() => setDestination(place.query)}
-                    className={`w-full text-left p-3 rounded-xl border transition ${
-                      destination === place.query
-                        ? "border-red-500 bg-red-50"
-                        : "border-transparent hover:bg-slate-50"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-red-50 text-red-700 flex items-center justify-center">
-                        <MapPin size={19} />
-                      </div>
-                      <div className="flex-1">
-                        <p className="font-semibold text-sm">{place.name}</p>
-                        <p className="text-xs text-slate-500">{place.category}</p>
-                      </div>
-                      <ArrowUpRight size={16} className="text-slate-400" />
-                    </div>
-                  </button>
-                ))}
-
-                {filteredPlaces.length === 0 && (
-                  <p className="text-sm text-slate-500 py-4">
-                    No matching destinations found.
-                  </p>
-                )}
-              </div>
-            </div>
-          </aside>
-
-          {/* Map and directions */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="p-4 md:p-5 flex flex-col sm:flex-row justify-between gap-3">
-              <div>
-                <h3 className="font-bold">Interactive Campus Map</h3>
-                <p className="text-xs text-slate-500 mt-1">
-                  Lovely Professional University, Phagwara
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  setStart("");
-                  setDestination("");
-                }}
-                className="text-xs font-semibold text-red-700 flex items-center gap-2"
-              >
-                <LocateFixed size={16} /> Reset
-              </button>
-            </div>
-
-            <CampusMap
-  destination={destination}
-  start={start}
-  onDestination={setDestination}
-  onStart={setStart}
-/>
-
-            <div className="p-4 border-t border-slate-100 grid sm:grid-cols-2 gap-3">
-              <input
-                value={start}
-                onChange={(e) => setStart(e.target.value)}
-                placeholder="Starting point (e.g. BH1)"
-                className="bg-slate-100 p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-red-500"
-              />
-              <input
-                value={destination}
-                onChange={(e) => setDestination(e.target.value)}
-                placeholder="Destination (e.g. Central Library)"
-                className="bg-slate-100 p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-red-500"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Explore section */}
-      <section id="explore" className="max-w-7xl mx-auto px-5 md:px-8 py-12">
-        <p className="text-red-700 text-xs font-bold tracking-[3px] uppercase">
-          Campus discovery
-        </p>
-        <h2 className="text-3xl font-bold mt-2 mb-8">Explore LPU</h2>
-
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          {categories.map(({ name, icon: Icon }) => (
-            <button
-              key={name}
-              onClick={() => {
-                setCategory(name);
-                document.getElementById("map")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition text-left"
+      {/* Feature strip */}
+      <div className="relative z-10 mx-auto w-full max-w-[1800px] px-6 pb-10 md:px-[5.5%]">
+        <ul className="grid border-t border-white/15 pt-9 md:grid-cols-3">
+          {features.map((f) => (
+            <li
+              key={f.title}
+              className="flex items-center gap-6 py-4 md:justify-center md:border-l md:border-white/15 md:first:border-l-0"
             >
-              <Icon size={28} className="text-red-700 mb-5" />
-              <p className="font-bold text-sm">{name}</p>
-              <p className="text-xs text-slate-500 mt-2">Explore locations</p>
-            </button>
+              <span style={{ color: gold }}><Icon name={f.icon} size={44} /></span>
+              <span>
+                <span className="block text-[28px] leading-tight">{f.title}</span>
+                <span className="mt-1 block max-w-[300px] text-[18px] leading-snug text-[#f4ede0]/70">{f.text}</span>
+              </span>
+            </li>
           ))}
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer id="about" className="bg-[#171b27] text-white px-6 py-10">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-5">
-          <div>
-            <h2 className="font-bold text-xl">
-              LPU<span className="text-red-400">Navigator</span>
-            </h2>
-            <p className="text-slate-400 text-sm mt-2">
-              Making every campus journey easier.
-            </p>
-          </div>
-          <div className="text-sm text-slate-400">
-            Lovely Professional University
-            <br />
-            Phagwara, Punjab, India
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto border-t border-white/10 mt-8 pt-5 text-xs text-slate-500">
-          © 2026 LPU Navigator. Independent student project. Not an official LPU website.
-        </div>
-      </footer>
-    </main>
+        </ul>
+      </div>
+    </section>
   );
 }
