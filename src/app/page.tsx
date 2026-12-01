@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Camera, Scan } from "lucide-react";
+import { ArrowUpRight, Box, Camera, Headphones, Scan } from "lucide-react";
 import { EXHIBITS, CATEGORIES, getExhibitsByCategory } from "@/data/exhibits";
 import { Navbar } from "@/components/Navbar";
+import { LandingHero } from "@/components/LandingHero";
 import {
   ExhibitionSection,
   type ExhibitionMeta,
@@ -103,78 +104,61 @@ export default function HomePage() {
     exhibits: getExhibitsByCategory(category),
   }));
 
+  const models3dCount = EXHIBITS.filter(
+    (e) => Boolean(e.sketchfabId || e.model3dUrl),
+  ).length;
+
   return (
     <main className="min-h-screen bg-[#0B0B0B] text-[#F2EEE7]">
       <Navbar />
 
-      {/* Hero */}
-      <section className="border-b border-[#23211D]">
-        <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
-          <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.3em] text-[#C99A45]">
-            Museum Audio &amp; Visual Guide
-          </p>
-          <h1 className="mt-6 max-w-3xl font-[family-name:var(--font-serif)] text-5xl font-medium leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
-            Every artifact has a{" "}
-            <span className="italic text-[#C99A45]">story</span> waiting to be
-            uncovered.
-          </h1>
-          <p className="mt-7 max-w-xl text-base font-light leading-relaxed text-[#F2EEE7]/70">
-            Point your camera at any supported exhibit for instant historical
-            context, narrated audio guides, close-up details, and interactive 3D
-            reconstructions.
-          </p>
+      <LandingHero
+        totalExhibits={EXHIBITS.length}
+        totalWings={exhibitions.length}
+        models3dCount={models3dCount}
+      />
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              href="/scan"
-              className="group flex items-center gap-3 bg-[#C99A45] px-7 py-4 text-sm font-semibold uppercase tracking-wider text-[#0B0B0B] transition hover:bg-[#D8AD5C]"
-            >
-              <Camera className="h-4 w-4" />
-              Start Camera Guide
-              <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-            <a
-              href="#collection"
-              className="border border-[#C99A45]/40 px-7 py-4 text-sm font-medium uppercase tracking-wider text-[#C99A45] transition hover:border-[#C99A45] hover:bg-[#C99A45]/10"
-            >
-              Browse Collection
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
+      {/* How Pastora Works */}
       <section className="border-b border-[#23211D] bg-[#0F0E0C]">
         <div className="mx-auto grid max-w-5xl divide-y divide-[#23211D] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
             {
               num: "01",
-              title: "Scan",
-              desc: "Point at an artifact or upload a photo",
+              icon: Camera,
+              title: "Point & Identify",
+              desc: "Recognize exhibits instantly with Cloud Vision or Free On-Device AI — no setup required.",
             },
             {
               num: "02",
-              title: "Listen & Read",
-              desc: "Curator narration, timeline & full provenance",
+              icon: Headphones,
+              title: "Listen & Trace History",
+              desc: "Hear curator-written audio guides alongside chronological provenance timelines and material notes.",
             },
             {
               num: "03",
+              icon: Box,
               title: "Inspect in 3D",
-              desc: "Rotate photogrammetry reconstructions",
+              desc: `Rotate ${models3dCount} verified photogrammetry reconstructions right inside your mobile browser.`,
             },
-          ].map((item) => (
-            <div key={item.num} className="px-6 py-8">
-              <span className="font-[family-name:var(--font-mono)] text-xs text-[#C99A45]/75">
-                {item.num}
-              </span>
-              <p className="mt-2 font-[family-name:var(--font-serif)] text-lg font-medium">
-                {item.title}
-              </p>
-              <p className="mt-1.5 text-sm font-light text-[#858585]">
-                {item.desc}
-              </p>
-            </div>
-          ))}
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.num} className="px-6 py-9">
+                <div className="flex items-center justify-between">
+                  <span className="font-[family-name:var(--font-mono)] text-xs text-[#C99A45]/80">
+                    {item.num}
+                  </span>
+                  <Icon className="h-4 w-4 text-[#C99A45]/65" />
+                </div>
+                <p className="mt-4 font-[family-name:var(--font-serif)] text-xl font-medium text-[#F2EEE7]">
+                  {item.title}
+                </p>
+                <p className="mt-2 text-sm font-light leading-relaxed text-[#858585]">
+                  {item.desc}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -211,6 +195,39 @@ export default function HomePage() {
       {exhibitions.map(({ meta, exhibits }) => (
         <ExhibitionSection key={meta.id} meta={meta} exhibits={exhibits} />
       ))}
+
+      {/* Closing Gallery CTA */}
+      <section className="border-b border-[#23211D] bg-[#0E0D0B]">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-8 px-6 py-16 md:flex-row md:items-center sm:py-20">
+          <div className="max-w-xl">
+            <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.26em] text-[#C99A45]">
+              Mobile Gallery Companion
+            </p>
+            <h2 className="mt-3 font-[family-name:var(--font-serif)] text-3xl font-medium tracking-tight text-[#F2EEE7] sm:text-4xl">
+              Standing in front of an exhibit?
+            </h2>
+            <p className="mt-2.5 text-sm font-light leading-relaxed text-[#858585] sm:text-base">
+              Open the camera scanner or browse the chronological archive from 2500 BCE to the Apollo era.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3.5">
+            <Link
+              href="/scan"
+              className="group inline-flex items-center gap-2.5 bg-[#C99A45] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0B0B0B] transition hover:bg-[#D8AD5C]"
+            >
+              <Camera className="h-4 w-4" />
+              Open Scanner
+              <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            <Link
+              href="/timeline"
+              className="inline-flex items-center gap-2 border border-[#2A2722] bg-[#111111] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#F2EEE7] transition hover:border-[#C99A45]/60 hover:text-[#C99A45]"
+            >
+              View Timeline
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="border-t border-[#23211D] bg-[#0F0E0C]">
