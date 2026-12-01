@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Camera, Scan } from "lucide-react";
 import { EXHIBITS, CATEGORIES, getExhibitsByCategory } from "@/data/exhibits";
+import { AncientEgyptSection } from "@/components/AncientEgyptSection";
 
 export default function HomePage() {
+  const egyptExhibits = getExhibitsByCategory("Ancient Egypt");
+  const otherCategories = CATEGORIES.filter((cat) => cat !== "Ancient Egypt");
+  const otherExhibitsCount = EXHIBITS.length - egyptExhibits.length;
+
   return (
     <main className="min-h-screen bg-[#0A0A0A] text-[#F5F0E8]">
       {/* Header */}
@@ -58,7 +63,7 @@ export default function HomePage() {
               <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <a
-              href="#collection"
+              href="#explore-ancient-egypt"
               className="border border-[#C9A96E]/40 px-7 py-4 text-sm font-medium uppercase tracking-wider text-[#C9A96E] transition hover:border-[#C9A96E] hover:bg-[#C9A96E]/10"
             >
               Browse Collection
@@ -102,6 +107,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Dedicated Ancient Egypt Exhibition */}
+      <AncientEgyptSection exhibits={egyptExhibits} />
+
       {/* Collection */}
       <section id="collection" className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
         <div className="flex items-baseline justify-between border-b border-[#C9A96E]/30 pb-4">
@@ -109,12 +117,12 @@ export default function HomePage() {
             Supported Exhibits
           </h2>
           <span className="hidden font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-widest text-[#F5F0E8]/40 sm:inline">
-            {CATEGORIES.length} Categories · {EXHIBITS.length} Objects
+            {otherCategories.length} Categories · {otherExhibitsCount} Objects
           </span>
         </div>
 
         <div className="mt-8 space-y-12">
-          {CATEGORIES.map((category) => {
+          {otherCategories.map((category) => {
             const items = getExhibitsByCategory(category);
             return (
               <div key={category}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Exhibit } from "@/data/exhibits";
 import { AudioGuide } from "./AudioGuide";
 import { ModelViewer } from "./ModelViewer";
@@ -8,14 +8,21 @@ import { ModelViewer } from "./ModelViewer";
 type Tab = "history" | "media" | "3d";
 
 export function ExhibitContent({ exhibit }: { exhibit: Exhibit }) {
+  const has3d = Boolean(exhibit.model3dUrl || exhibit.sketchfabId);
   const [tab, setTab] = useState<Tab>("history");
+
+  useEffect(() => {
+    if (!has3d) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") === "3d") {
+      setTab("3d");
+    }
+  }, [has3d]);
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "history", label: "History" },
     { id: "media", label: "Audio & Media" },
-    ...(exhibit.model3dUrl || exhibit.sketchfabId
-      ? [{ id: "3d" as const, label: "3D Model" }]
-      : []),
+    ...(has3d ? [{ id: "3d" as const, label: "3D Model" }] : []),
   ];
 
   return (

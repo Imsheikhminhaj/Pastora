@@ -17,6 +17,8 @@ export type Exhibit = {
   sketchfabId?: string;
   model3dUrl?: string;
   model3dLabel?: string;
+  imageUrl?: string;
+  imageAlt?: string;
   recognitionHints: string;
 };
 
@@ -54,6 +56,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "1e03509704a3490e99a173e53b93e282",
     model3dLabel: "3D Scan — The Rosetta Stone",
+    imageUrl: "/images/egypt/rosetta-stone.jpg",
+    imageAlt: "Photograph of the Rosetta Stone granodiorite stele inscribed with three ancient scripts",
     recognitionHints: "Dark grey-black stone slab with three horizontal bands of carved ancient text.",
   },
   {
@@ -86,6 +90,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "8c60faca6152405e9d35784efa8b9aa1",
     model3dLabel: "3D Scan — Bust of Nefertiti",
+    imageUrl: "/images/egypt/bust-of-nefertiti.jpg",
+    imageAlt: "Photograph of the painted limestone Bust of Nefertiti wearing her flat-topped blue crown",
     recognitionHints: "Painted Egyptian bust of a queen wearing a tall flat-topped blue crown with a gold band.",
   },
   {
@@ -118,6 +124,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "4d5723e76ef446daabc293ce8fc332b8",
     model3dLabel: "3D Reconstruction — Mask of Tutankhamun",
+    imageUrl: "/images/egypt/tutankhamun-mask.jpg",
+    imageAlt: "Photograph of the golden funerary Mask of Tutankhamun inlaid with lapis lazuli and semi-precious stones",
     recognitionHints: "Golden Egyptian pharaoh death mask with blue striped headdress and cobra/vulture crown.",
   },
   {
@@ -150,6 +158,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "c126509af31142a9a0d116e264e7b629",
     model3dLabel: "3D Photogrammetry — Great Sphinx of Giza",
+    imageUrl: "/images/egypt/great-sphinx.jpg",
+    imageAlt: "Photograph of the Great Sphinx of Giza carved from limestone bedrock on the Giza Plateau",
     recognitionHints: "Massive limestone lion-bodied statue with a human head wearing a royal headdress, desert plateau.",
   },
   {
@@ -181,6 +191,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Inlay", detail: "Colored glass, carnelian, and obsidian on gold sheet" },
     ],
     model3dLabel: "3D Scan — Canopic Jars",
+    imageUrl: "/images/egypt/canopic-jars.jpg",
+    imageAlt: "Photograph of an alabaster canopic jar stopper portrait head from Tutankhamun's tomb",
     recognitionHints: "Four small golden coffin-shaped containers with portrait heads of a pharaoh.",
   },
 
