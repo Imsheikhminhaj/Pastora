@@ -229,6 +229,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "4edd6459f2834e7ab0b395e71cee2513",
     model3dLabel: "3D Scan — Winged Victory of Samothrace",
+    imageUrl: "/images/exhibits/winged-victory.jpg",
+    imageAlt: "Archival photograph of Winged Victory of Samothrace",
     recognitionHints: "White marble winged statue standing on a ship prow, headless with outstretched wings.",
   },
   {
@@ -261,6 +263,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "53082b5d6cef4c34a9701a2a24f58075",
     model3dLabel: "3D Scan — Venus de Milo",
+    imageUrl: "/images/exhibits/venus-de-milo.jpg",
+    imageAlt: "Archival photograph of Venus de Milo",
     recognitionHints: "White marble female statue with missing arms, draped from the hips, classical Greek.",
   },
   {
@@ -293,6 +297,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "ad5cebb387134ff6b73a7697294a3149",
     model3dLabel: "3D Scan — Parthenon Frieze Section",
+    imageUrl: "/images/exhibits/parthenon-marbles.jpg",
+    imageAlt: "Archival photograph of Parthenon Marbles",
     recognitionHints: "Ancient Greek carved marble relief panels showing procession figures, horsemen, and gods.",
   },
   {
@@ -324,6 +330,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Right Arm", detail: "Originally bent; Montorsoli added an outstretched one (removed 1957)" },
     ],
     model3dLabel: "3D Scan — Laocoön and His Sons",
+    imageUrl: "/images/exhibits/laocoon.jpg",
+    imageAlt: "Archival photograph of Laocoön and His Sons",
     recognitionHints: "White marble group of three figures being attacked by serpents, dramatic poses.",
   },
   {
@@ -355,6 +363,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Expression", detail: "Face deliberately serene despite extreme exertion" },
     ],
     model3dLabel: "3D Scan — Discobolus",
+    imageUrl: "/images/exhibits/discobolus.jpg",
+    imageAlt: "Archival photograph of Discobolus (Discus Thrower)",
     recognitionHints: "White marble athlete in twisted pose throwing a discus, one foot forward.",
   },
   {
@@ -387,6 +397,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "9d646a47625145cfa59ce2a56482af58",
     model3dLabel: "3D Scan — Augustus of Prima Porta",
+    imageUrl: "/images/exhibits/augustus-prima-porta.jpg",
+    imageAlt: "Archival photograph of Augustus of Prima Porta",
     recognitionHints: "White marble Roman emperor in military armor with raised arm and small cupid at feet.",
   },
   {
@@ -418,6 +430,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Velarium", detail: "Retractable awning operated by 1,000 sailors" },
     ],
     model3dLabel: "3D Model — The Colosseum, Rome",
+    imageUrl: "/images/exhibits/colosseum.jpg",
+    imageAlt: "Archival photograph of The Colosseum",
     recognitionHints: "Massive oval Roman amphitheatre with arched tiers, partially ruined.",
   },
   {
@@ -449,6 +463,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Four Styles", detail: "Incrustation → Architectural → Ornate → Intricate" },
     ],
     model3dLabel: "3D Scan — Pompeii Fresco Panel",
+    imageUrl: "/images/exhibits/pompeii-frescoes.jpg",
+    imageAlt: "Archival photograph of Frescoes of Pompeii",
     recognitionHints: "Ancient Roman wall paintings with vivid reds, mythological scenes, architectural illusions.",
   },
 
@@ -485,6 +501,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "44584936406a4879b8e054420dac7e07",
     model3dLabel: "3D Scan — Code of Hammurabi Stele",
+    imageUrl: "/images/exhibits/code-of-hammurabi.jpg",
+    imageAlt: "Archival photograph of Code of Hammurabi",
     recognitionHints: "Tall black stone pillar with cuneiform text and relief of two figures at top.",
   },
   {
@@ -517,6 +535,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "19c271b4c731432795a48b3808feea6b",
     model3dLabel: "3D Reconstruction — Ishtar Gate",
+    imageUrl: "/images/exhibits/ishtar-gate.jpg",
+    imageAlt: "Archival photograph of Ishtar Gate",
     recognitionHints: "Blue glazed brick gate with rows of relief dragons and bulls.",
   },
   {
@@ -549,6 +569,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "8fd9421a512745ddbe6abb31c1425017",
     model3dLabel: "3D Scan — Terracotta Warrior",
+    imageUrl: "/images/exhibits/terracotta-warriors.jpg",
+    imageAlt: "Archival photograph of Terracotta Army",
     recognitionHints: "Life-size clay soldier in Chinese armor with individual facial features.",
   },
   {
@@ -581,6 +603,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "0b235008bd2547e29c5e2fd61b0d36de",
     model3dLabel: "3D Scan — Moai Statue",
+    imageUrl: "/images/exhibits/moai.jpg",
+    imageAlt: "Archival photograph of Moai of Easter Island",
     recognitionHints: "Large stone head/torso statue with heavy brow, elongated ears, on a platform.",
   },
   {
@@ -612,6 +636,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Orientation", detail: "Faces west (unusual for Hindu temples; funerary link)" },
     ],
     model3dLabel: "3D Scan — Angkor Wat Relief Panel",
+    imageUrl: "/images/exhibits/angkor-wat.jpg",
+    imageAlt: "Archival photograph of Angkor Wat Relief Panels",
     recognitionHints: "Sandstone carved relief panels showing dancers and mythological churning scene.",
   },
 
@@ -648,6 +674,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "a65e7f6cb8034aaba7f014c11662ec4b",
     model3dLabel: "3D Scan — Bayeux Tapestry Section",
+    imageUrl: "/images/exhibits/bayeux-tapestry.png",
+    imageAlt: "Archival photograph of Bayeux Tapestry",
     recognitionHints: "Long embroidered linen cloth with medieval figures, horses, ships, Latin text.",
   },
   {
@@ -680,6 +708,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "bc77401212dd4f1792d0431bec9e26ea",
     model3dLabel: "3D Scan — Book of Kells Folio",
+    imageUrl: "/images/exhibits/book-of-kells.jpg",
+    imageAlt: "Archival photograph of Book of Kells",
     recognitionHints: "Ornate medieval manuscript page with Celtic interlace patterns, vivid colors.",
   },
   {
@@ -712,6 +742,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "3d649f8373514860b69ff6f874c0efb5",
     model3dLabel: "3D Scan — Oseberg Viking Ship",
+    imageUrl: "/images/exhibits/viking-longship.jpg",
+    imageAlt: "Archival photograph of Oseberg Viking Ship",
     recognitionHints: "Long wooden Viking ship with carved serpent prow and overlapping planks.",
   },
   {
@@ -743,6 +775,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Deësis", detail: "Christ, Virgin Mary, John the Baptist in intercession" },
     ],
     model3dLabel: "3D Scan — Hagia Sophia Deësis Mosaic",
+    imageUrl: "/images/exhibits/hagia-sophia-mosaics.jpg",
+    imageAlt: "Archival photograph of Hagia Sophia Mosaics",
     recognitionHints: "Golden mosaic panel showing Christ flanked by Mary and John the Baptist.",
   },
   {
@@ -774,6 +808,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Enamel", detail: "12 plaques: David, Solomon, Hezekiah, Christ, Isaiah" },
     ],
     model3dLabel: "3D Reconstruction — Imperial Crown",
+    imageUrl: "/images/exhibits/crown-of-charlemagne.jpg",
+    imageAlt: "Archival photograph of Imperial Crown of the Holy Roman Empire",
     recognitionHints: "Octagonal golden crown with large gemstones, enamel panels, and a cross arch.",
   },
 
@@ -810,6 +846,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "0d1911ee30124fdf8112c2f73165a857",
     model3dLabel: "3D Scan — Michelangelo's David",
+    imageUrl: "/images/exhibits/david-michelangelo.jpg",
+    imageAlt: "Archival photograph of David by Michelangelo",
     recognitionHints: "Colossal white marble nude male figure with curly hair, standing contrapposto.",
   },
   {
@@ -842,6 +880,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "64cfc6796b754833b2514ef094197451",
     model3dLabel: "3D Study — Mona Lisa Panel",
+    imageUrl: "/images/exhibits/mona-lisa.jpg",
+    imageAlt: "Archival photograph of Mona Lisa",
     recognitionHints: "Renaissance oil painting of a seated woman with an enigmatic smile, misty landscape.",
   },
   {
@@ -874,6 +914,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "4bf39fdadc7941aa9a8cda3e88645247",
     model3dLabel: "3D Study — Birth of Venus",
+    imageUrl: "/images/exhibits/birth-of-venus.jpg",
+    imageAlt: "Archival photograph of The Birth of Venus",
     recognitionHints: "Renaissance painting of nude Venus on a large shell with wind gods blowing.",
   },
   {
@@ -905,6 +947,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Restoration", detail: "22-year project (1977–1999) removed 500 years of overpainting" },
     ],
     model3dLabel: "3D Study — The Last Supper",
+    imageUrl: "/images/exhibits/last-supper.jpg",
+    imageAlt: "Archival photograph of The Last Supper",
     recognitionHints: "Large mural of 13 figures at a long table, Christ at center, dramatic gestures.",
   },
   {
@@ -937,6 +981,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "f302564ee44d4b5bbee56d0162b409b5",
     model3dLabel: "3D Scan — Michelangelo's Pietà",
+    imageUrl: "/images/exhibits/pieta.jpg",
+    imageAlt: "Archival photograph of Pietà by Michelangelo",
     recognitionHints: "White marble sculpture of young woman holding the body of dead man across her lap.",
   },
   {
@@ -968,6 +1014,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Architecture", detail: "Inspired by Bramante's designs for the new St. Peter's" },
     ],
     model3dLabel: "3D Study — School of Athens",
+    imageUrl: "/images/exhibits/school-of-athens.jpg",
+    imageAlt: "Archival photograph of The School of Athens",
     recognitionHints: "Large Renaissance fresco of philosophers in a grand arched hall, two central figures.",
   },
   {
@@ -999,6 +1047,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Conservation", detail: "Displayed only rarely due to extreme light sensitivity" },
     ],
     model3dLabel: "3D Study — Vitruvian Man",
+    imageUrl: "/images/exhibits/vitruvian-man.jpg",
+    imageAlt: "Archival photograph of Vitruvian Man",
     recognitionHints: "Pen drawing of a nude male in two positions inscribed in circle and square.",
   },
 
@@ -1034,6 +1084,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Series", detail: "No. 1 of Thirty-Six Views of Mount Fuji" },
     ],
     model3dLabel: "3D Study — Great Wave",
+    imageUrl: "/images/exhibits/great-wave.jpg",
+    imageAlt: "Archival photograph of The Great Wave off Kanagawa",
     recognitionHints: "Japanese woodblock print of a giant curling blue wave with boats and Mount Fuji.",
   },
   {
@@ -1066,6 +1118,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "c3fbe533144e41feb66876ede6118c1d",
     model3dLabel: "3D Scan — Shang Bronze Vessel",
+    imageUrl: "/images/exhibits/bronze-ritual-vessel.jpg",
+    imageAlt: "Archival photograph of Chinese Bronze Ritual Vessel (Guang)",
     recognitionHints: "Green-patina bronze vessel with animal-mask decorations and handles.",
   },
   {
@@ -1097,6 +1151,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Belief", detail: "Jade = immortality substance in Han cosmology" },
     ],
     model3dLabel: "3D Scan — Jade Burial Suit",
+    imageUrl: "/images/exhibits/jade-burial-suit.jpg",
+    imageAlt: "Archival photograph of Jade Burial Suit of Prince Liu Sheng",
     recognitionHints: "Full body-shaped suit made of small green jade tiles connected by gold wire.",
   },
   {
@@ -1128,6 +1184,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Motifs", detail: "Cranes, clouds, lotus, willow — Buddhist symbolism" },
     ],
     model3dLabel: "3D Scan — Goryeo Celadon Vase",
+    imageUrl: "/images/exhibits/korean-celadon.jpg",
+    imageAlt: "Archival photograph of Korean Celadon Maebyeong Vase",
     recognitionHints: "Green-glazed ceramic vase with inlaid crane and cloud designs.",
   },
   {
@@ -1159,6 +1217,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Series", detail: "No. 33 of Thirty-Six Views of Mount Fuji" },
     ],
     model3dLabel: "3D Study — Red Fuji Print",
+    imageUrl: "/images/exhibits/red-fuji.jpg",
+    imageAlt: "Archival photograph of Fine Wind, Clear Morning (Red Fuji)",
     recognitionHints: "Japanese woodblock print of Mount Fuji colored red with blue summit against wispy clouds.",
   },
 
@@ -1194,6 +1254,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Calendar", detail: "Outer ring shows 20 day-signs of the tonalpohualli" },
     ],
     model3dLabel: "3D Scan — Aztec Sun Stone",
+    imageUrl: "/images/exhibits/aztec-sun-stone.jpg",
+    imageAlt: "Archival photograph of Aztec Sun Stone",
     recognitionHints: "Large circular stone disk with carved face at center and concentric rings of symbols.",
   },
   {
@@ -1225,6 +1287,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Long Count", detail: "Linear date system; epoch begins August 11, 3114 BCE" },
     ],
     model3dLabel: "3D Scan — Mayan Calendar Stone",
+    imageUrl: "/images/exhibits/mayan-calendar.jpg",
+    imageAlt: "Archival photograph of Mayan Calendar Round Stone",
     recognitionHints: "Circular limestone disk with concentric rings of Maya glyphs and symbols.",
   },
   {
@@ -1256,6 +1320,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Scale", detail: "Over 300 figures across 450 km² of desert" },
     ],
     model3dLabel: "3D Terrain Model — Nazca Hummingbird",
+    imageUrl: "/images/exhibits/nazca-lines.jpg",
+    imageAlt: "Archival photograph of Nazca Lines — Hummingbird Geoglyph",
     recognitionHints: "Aerial view of line drawing of a hummingbird on flat brown desert surface.",
   },
 
@@ -1292,6 +1358,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "756b03a918544497b7a4ba644e37550b",
     model3dLabel: "3D Study — The Starry Night",
+    imageUrl: "/images/exhibits/starry-night.jpg",
+    imageAlt: "Archival photograph of The Starry Night",
     recognitionHints: "Oil painting of swirling night sky over a village with a prominent cypress tree.",
   },
   {
@@ -1324,6 +1392,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "08a1e693c9674a3292dec2298b09e0ae",
     model3dLabel: "3D Scan — The Thinker by Rodin",
+    imageUrl: "/images/exhibits/the-thinker.jpg",
+    imageAlt: "Archival photograph of The Thinker",
     recognitionHints: "Bronze sculpture of a muscular seated nude man with chin resting on hand, thinking.",
   },
   {
@@ -1355,6 +1425,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Her Robe", detail: "Colorful circles, flowers, organic forms (feminine)" },
     ],
     model3dLabel: "3D Study — The Kiss by Klimt",
+    imageUrl: "/images/exhibits/the-kiss-klimt.jpg",
+    imageAlt: "Archival photograph of The Kiss",
     recognitionHints: "Painting of two figures embracing covered in golden ornamental robes on flowered ground.",
   },
   {
@@ -1386,6 +1458,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Symbols", detail: "Horse = suffering people, Bull = brutality, Light = hope/truth" },
     ],
     model3dLabel: "3D Study — Guernica",
+    imageUrl: "/images/exhibits/guernica.jpg",
+    imageAlt: "Archival photograph of Guernica",
     recognitionHints: "Large black and white painting with distorted figures, horse, bull, screaming faces.",
   },
   {
@@ -1417,6 +1491,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Landscape", detail: "Port Lligat bay, Catalonia — Dalí's home" },
     ],
     model3dLabel: "3D Study — Persistence of Memory",
+    imageUrl: "/images/exhibits/persistence-of-memory.jpg",
+    imageAlt: "Archival photograph of The Persistence of Memory",
     recognitionHints: "Small oil painting of melting pocket watches draped over objects in a barren landscape.",
   },
 
@@ -1453,6 +1529,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "642ede798e62491888909b80e7379988",
     model3dLabel: "3D Scan — Dead Sea Scroll Fragment",
+    imageUrl: "/images/exhibits/dead-sea-scrolls.jpg",
+    imageAlt: "Archival photograph of Dead Sea Scrolls",
     recognitionHints: "Ancient parchment scroll with Hebrew text, brown and fragmented.",
   },
   {
@@ -1484,6 +1562,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Survivors", detail: "4 copies of 1215 version; 17 of later reissues" },
     ],
     model3dLabel: "3D Scan — Magna Carta",
+    imageUrl: "/images/exhibits/magna-carta.jpg",
+    imageAlt: "Archival photograph of Magna Carta",
     recognitionHints: "Old parchment document with dense Latin text and a wax seal at the bottom.",
   },
   {
@@ -1515,6 +1595,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Fluorescence", detail: "Red-orange phosphorescence under UV light" },
     ],
     model3dLabel: "3D Reconstruction — Hope Diamond",
+    imageUrl: "/images/exhibits/hope-diamond.jpg",
+    imageAlt: "Archival photograph of Hope Diamond",
     recognitionHints: "Large deep blue diamond in an ornate pendant setting surrounded by white diamonds.",
   },
   {
@@ -1546,6 +1628,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Imperial Eggs", detail: "50 total (1885–1917); 43 survive today" },
     ],
     model3dLabel: "3D Reconstruction — Fabergé Coronation Egg",
+    imageUrl: "/images/exhibits/faberge-egg.jpg",
+    imageAlt: "Archival photograph of Imperial Fabergé Coronation Egg",
     recognitionHints: "Small ornate golden egg decorated with enamel and diamonds, opens to reveal miniature coach.",
   },
   {
@@ -1577,6 +1661,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Olympics", detail: "Dial tracking the four-year Olympiad cycle" },
     ],
     model3dLabel: "3D Reconstruction — Antikythera Mechanism",
+    imageUrl: "/images/exhibits/antikythera-mechanism.webp",
+    imageAlt: "Archival photograph of Antikythera Mechanism",
     recognitionHints: "Corroded bronze fragments with visible gears and circular dials.",
   },
   {
@@ -1608,6 +1694,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "First Flight", detail: "12 seconds, 36.5 m, Orville piloting" },
     ],
     model3dLabel: "3D Model — Wright Flyer 1903",
+    imageUrl: "/images/exhibits/wright-flyer.jpg",
+    imageAlt: "Archival photograph of Wright Flyer",
     recognitionHints: "Biplane with forward canard elevator, fabric-covered wooden frame, two propellers.",
   },
   {
@@ -1639,6 +1727,8 @@ export const EXHIBITS: Exhibit[] = [
       { label: "Mass Ratio", detail: "5.5 tonnes returned from 2,970 tonnes launched" },
     ],
     model3dLabel: "3D Model — Apollo 11 Command Module",
+    imageUrl: "/images/exhibits/apollo-11-module.jpg",
+    imageAlt: "Archival photograph of Apollo 11 Command Module Columbia",
     recognitionHints: "Conical charred spacecraft capsule with hatch window and American flag.",
   },
 
@@ -1680,6 +1770,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "1eb09052f6cd421caeaa6cb3204cb15d",
     model3dLabel: "3D Model — Taj Mahal",
+    imageUrl: "/images/exhibits/taj-mahal.jpg",
+    imageAlt: "Archival photograph of Taj Mahal",
     recognitionHints: "White marble domed mausoleum with four minarets, reflecting pool, and symmetrical gardens.",
   },
   {
@@ -1716,6 +1808,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "6862a3c673d4434a8dc39ced2a5b5720",
     model3dLabel: "3D Scan — Nataraja, Shiva as the Lord of Dance",
+    imageUrl: "/images/exhibits/nataraja-chola.jpg",
+    imageAlt: "Archival photograph of Nataraja — Shiva as Lord of Dance",
     recognitionHints: "Bronze four-armed dancing figure within a circle of flames, one foot on a dwarf.",
   },
   {
@@ -1751,6 +1845,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "c680561ce1fb4556a30b5459fff22518",
     model3dLabel: "3D Model — Dancing Girl of Mohenjo-daro",
+    imageUrl: "/images/exhibits/dancing-girl-mohenjo-daro.jpg",
+    imageAlt: "Archival photograph of Dancing Girl of Mohenjo-daro",
     recognitionHints: "Tiny bronze figurine of a standing girl with hand on hip, heavily bangled left arm.",
   },
   {
@@ -1786,6 +1882,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "12e2969ab0f24e759f35ed92efd51a00",
     model3dLabel: "3D Model — Lion Capital of Ashoka",
+    imageUrl: "/images/exhibits/lion-capital-ashoka.jpg",
+    imageAlt: "Archival photograph of Lion Capital of Ashoka",
     recognitionHints: "Four polished stone lions back to back on an abacus with wheel motifs.",
   },
   {
@@ -1821,6 +1919,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "e165e25ec8f1497aa83ab72419f40ddc",
     model3dLabel: "3D Model — Qutub Minar",
+    imageUrl: "/images/exhibits/qutub-minar.jpg",
+    imageAlt: "Archival photograph of Qutub Minar",
     recognitionHints: "Tall red sandstone minaret tower with fluted surface and projecting balconies.",
   },
   {
@@ -1856,6 +1956,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "8b7031fabd2a4db1a6cf1c04df1d7153",
     model3dLabel: "3D Model — Konark Sun Temple Wheel",
+    imageUrl: "/images/exhibits/konark-sun-temple.jpg",
+    imageAlt: "Archival photograph of Konark Sun Temple",
     recognitionHints: "Stone chariot-shaped temple with large elaborately carved wheels and horse sculptures.",
   },
   {
@@ -1892,6 +1994,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "26664b49ca744378b6591b8a71bb8825",
     model3dLabel: "3D Model — Great Stupa at Sanchi",
+    imageUrl: "/images/exhibits/sanchi-stupa.jpg",
+    imageAlt: "Archival photograph of Great Stupa at Sanchi",
     recognitionHints: "Large hemispherical stone dome with ornate carved stone gateways (toranas).",
   },
   {
@@ -1927,6 +2031,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "9bb98c47178a43d0b9b601107939af43",
     model3dLabel: "3D Model — Iron Pillar of Delhi",
+    imageUrl: "/images/exhibits/iron-pillar-delhi.jpg",
+    imageAlt: "Archival photograph of Iron Pillar of Delhi",
     recognitionHints: "Tall smooth dark iron column with decorative capital standing in a mosque courtyard.",
   },
   {
@@ -1962,6 +2068,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "205bc7bdb21a4359a339452fa3cdb0a1",
     model3dLabel: "3D Model — Priest-King of Mohenjo-daro",
+    imageUrl: "/images/exhibits/priest-king-mohenjo-daro.jpg",
+    imageAlt: "Archival photograph of Priest-King of Mohenjo-daro",
     recognitionHints: "Small stone bust of bearded man with headband, trefoil-patterned cloak, one shoulder bare.",
   },
   {
@@ -1998,6 +2106,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "0e0aa7dd247d4d818c9ecb1e7be3bcc6",
     model3dLabel: "3D Model — Ajanta Caves",
+    imageUrl: "/images/exhibits/ajanta-caves.jpg",
+    imageAlt: "Archival photograph of Ajanta Cave Paintings",
     recognitionHints: "Rock-cut cave entrance in cliff face with Buddhist murals and carved columns inside.",
   },
   {
@@ -2033,6 +2143,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "dfaf413f0ce845a3b798b0bb4079962a",
     model3dLabel: "3D Model — Stone Chariot of Hampi",
+    imageUrl: "/images/exhibits/hampi-stone-chariot.jpg",
+    imageAlt: "Archival photograph of Stone Chariot of Hampi",
     recognitionHints: "Ornate granite chariot-shaped shrine with stone wheels in a temple courtyard.",
   },
   {
@@ -2068,6 +2180,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "1a5ec1e212f9451e80dc051e97164d17",
     model3dLabel: "3D Model — Kailasa Temple, Ellora",
+    imageUrl: "/images/exhibits/ellora-kailasa.png",
+    imageAlt: "Archival photograph of Kailasa Temple, Ellora",
     recognitionHints: "Massive rock-cut temple carved into a cliff face with elephant base sculptures and central tower.",
   },
   {
@@ -2103,6 +2217,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "539350435cbb4ada9bae412f5b8858b0",
     model3dLabel: "3D Model — Buddha Preaching at Sarnath",
+    imageUrl: "/images/exhibits/sarnath-buddha.jpg",
+    imageAlt: "Archival photograph of Buddha Preaching at Sarnath",
     recognitionHints: "Seated Buddha with hands in teaching gesture, ornate circular halo, transparent clinging robe.",
   },
   {
@@ -2139,6 +2255,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "c59d57d280de458f9603e2730aa5c00d",
     model3dLabel: "3D Model — Khajuraho Temple",
+    imageUrl: "/images/exhibits/khajuraho-temples.jpg",
+    imageAlt: "Archival photograph of Khajuraho Temple Sculptures",
     recognitionHints: "Sandstone temple with tall curvilinear spire covered in dense sculptural friezes.",
   },
   {
@@ -2174,6 +2292,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "877999d38e6b46d88352454c35f9acea",
     model3dLabel: "3D Model — India Gate",
+    imageUrl: "/images/exhibits/india-gate.jpg",
+    imageAlt: "Archival photograph of India Gate",
     recognitionHints: "Large stone triumphal arch with 'INDIA' inscribed at top, situated on a wide boulevard.",
   },
   {
@@ -2211,6 +2331,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "74ff6d703a174f9fb1ba266003f5c4fc",
     model3dLabel: "3D Model — Red Fort, Delhi",
+    imageUrl: "/images/exhibits/red-fort-delhi.jpg",
+    imageAlt: "Archival photograph of Red Fort (Lal Qila)",
     recognitionHints: "Massive red sandstone fortress with towering walls, arched gateways, and domed pavilions.",
   },
   {
@@ -2245,6 +2367,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "47c0ea2a759544729c137d8b86ba5b9a",
     model3dLabel: "3D Model — Hawa Mahal",
+    imageUrl: "/images/exhibits/hawa-mahal.jpg",
+    imageAlt: "Archival photograph of Hawa Mahal (Palace of Winds)",
     recognitionHints: "Tall narrow pink sandstone building with honeycomb façade of hundreds of small ornate windows.",
   },
   {
@@ -2280,6 +2404,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "82603f1fe3ed4c31b37786e2bc2b63b0",
     model3dLabel: "3D Model — Charminar",
+    imageUrl: "/images/exhibits/charminar.jpg",
+    imageAlt: "Archival photograph of Charminar",
     recognitionHints: "Square monument with four large arches and four ornate minarets at the corners.",
   },
   {
@@ -2316,6 +2442,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "801e36b73d6b49078d8914cb3cb0b73d",
     model3dLabel: "3D Model — Shore Temple, Mahabalipuram",
+    imageUrl: "/images/exhibits/shore-temple-mahabalipuram.jpg",
+    imageAlt: "Archival photograph of Shore Temple, Mahabalipuram",
     recognitionHints: "Twin-spired granite temple on a flat coastal rock with ocean behind it.",
   },
   {
@@ -2351,6 +2479,8 @@ export const EXHIBITS: Exhibit[] = [
     ],
     sketchfabId: "b80c75f91dad4994a0e7000467433ac9",
     model3dLabel: "3D Model — Brihadeeswarar Temple",
+    imageUrl: "/images/exhibits/brihadeeswara-temple.jpg",
+    imageAlt: "Archival photograph of Brihadeeswarar Temple, Thanjavur",
     recognitionHints: "Massive granite temple with extremely tall pyramidal tower (vimana) and large Nandi bull.",
   },
 ];
