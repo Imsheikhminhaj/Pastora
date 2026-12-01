@@ -3,6 +3,7 @@ import { ArrowUpRight, Box, Camera, Headphones, Scan } from "lucide-react";
 import { EXHIBITS, CATEGORIES, getExhibitsByCategory } from "@/data/exhibits";
 import { Navbar } from "@/components/Navbar";
 import { LandingHero } from "@/components/LandingHero";
+import { AboutSection } from "@/components/AboutSection";
 import {
   ExhibitionSection,
   type ExhibitionMeta,
@@ -161,6 +162,9 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      {/* About Pastora */}
+      <AboutSection />
 
       {/* Wing Directory Jump Strip */}
       <nav

@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Explore", href: "/#explore-ancient-egypt" },
   { label: "Collections", href: "/#collection", pill: true },
   { label: "Timeline", href: "/timeline" },
+  { label: "About", href: "/#about" },
 ];
 
 export function Navbar() {
