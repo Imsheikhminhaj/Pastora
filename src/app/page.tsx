@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Camera, Scan } from "lucide-react";
 import { EXHIBITS, CATEGORIES, getExhibitsByCategory } from "@/data/exhibits";
+import { Navbar } from "@/components/Navbar";
 import {
   ExhibitionSection,
   type ExhibitionMeta,
@@ -104,31 +105,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#0B0B0B] text-[#F2EEE7]">
-      {/* Header */}
-      <header className="border-b border-[#C99A45]/20">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center border border-[#C99A45]/50">
-              <Scan className="h-4 w-4 text-[#C99A45]" />
-            </span>
-            <span className="font-[family-name:var(--font-serif)] text-lg tracking-wide">
-              Pastora
-            </span>
-          </Link>
-          <div className="flex items-center gap-5">
-            <span className="hidden font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-widest text-[#858585] sm:inline">
-              {String(EXHIBITS.length).padStart(2, "0")} Exhibits
-            </span>
-            <Link
-              href="/scan"
-              className="flex items-center gap-2 bg-[#C99A45] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B0B0B] transition hover:bg-[#D8AD5C]"
-            >
-              <Camera className="h-3.5 w-3.5" />
-              Open Camera
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Hero */}
       <section className="border-b border-[#23211D]">

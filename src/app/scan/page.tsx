@@ -5,9 +5,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Camera, Loader2, Upload, X, Scan } from "lucide-react";
 import { EXHIBITS, getExhibitById, type Exhibit } from "@/data/exhibits";
 import { ExhibitContent } from "@/components/ExhibitContent";
+import { identifyWithFreeLocalAI } from "@/lib/localVision";
 
 type IdentifyResponse = {
-  mode?: "demo" | "live";
+  mode?: "demo" | "live" | "fallback" | "local";
+  model?: string;
   exhibitId?: string | null;
   confidence?: number;
   reason?: string;
@@ -20,6 +22,7 @@ export default function ScanPage() {
 
   const [cameraState, setCameraState] = useState<"starting" | "ready" | "unavailable">("starting");
   const [scanning, setScanning] = useState(false);
+  const [useFreeOnly, setUseFreeOnly] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string>("Point camera at an exhibit");
   const [activeExhibit, setActiveExhibit] = useState<Exhibit | null>(null);
   const [matchMeta, setMatchMeta] = useState<{ mode?: string; confidence?: number; reason?: string }>({});
@@ -58,36 +61,61 @@ export default function ScanPage() {
     };
   }, []);
 
-  const identifyImage = useCallback(async (imageBase64: string) => {
-    setScanning(true);
-    setStatusMessage("Identifying exhibit…");
-    try {
-      const res = await fetch("/api/identify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageBase64 }),
-      });
-      const data = (await res.json()) as IdentifyResponse;
+  const identifyImage = useCallback(
+    async (imageBase64: string) => {
+      setScanning(true);
+      setStatusMessage(useFreeOnly ? "Running Free On-Device AI…" : "Identifying exhibit…");
+      try {
+        let result: IdentifyResponse | null = null;
 
-      if (!res.ok || data.error) {
-        setStatusMessage(data.error ?? "Recognition failed. Pick an exhibit below.");
-        return;
-      }
+        if (!useFreeOnly) {
+          try {
+            const res = await fetch("/api/identify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ imageBase64 }),
+            });
+            if (res.ok) {
+              result = (await res.json()) as IdentifyResponse;
+            }
+          } catch {
+            result = { mode: "fallback" };
+          }
+        }
 
-      const found = data.exhibitId ? getExhibitById(data.exhibitId) : undefined;
-      if (found) {
-        setActiveExhibit(found);
-        setMatchMeta({ mode: data.mode, confidence: data.confidence, reason: data.reason });
-        setStatusMessage(`Matched ${found.title}`);
-      } else {
-        setStatusMessage(data.reason ?? "No supported exhibit detected. Try again or pick below.");
+        // Seamless automatic fallback (or explicit Free AI mode) using MobileNet on-device
+        if (useFreeOnly || !result || result.mode === "fallback" || result.error) {
+          const localMatch = await identifyWithFreeLocalAI(imageBase64, setStatusMessage);
+          result = {
+            mode: "local",
+            exhibitId: localMatch.exhibitId,
+            confidence: localMatch.confidence,
+            reason: localMatch.reason,
+          };
+        }
+
+        const found = result.exhibitId ? getExhibitById(result.exhibitId) : undefined;
+        if (found) {
+          setActiveExhibit(found);
+          setMatchMeta({
+            mode: result.mode,
+            confidence: result.confidence,
+            reason: result.reason,
+          });
+          setStatusMessage(`Matched ${found.title}`);
+        } else {
+          setStatusMessage(
+            result.reason ?? "No supported exhibit detected. Try again or pick below.",
+          );
+        }
+      } catch {
+        setStatusMessage("Unable to analyze image. Try again or pick an exhibit below.");
+      } finally {
+        setScanning(false);
       }
-    } catch {
-      setStatusMessage("Network error while identifying. Pick an exhibit below.");
-    } finally {
-      setScanning(false);
-    }
-  }, []);
+    },
+    [useFreeOnly],
+  );
 
   const handleCapture = () => {
     const video = videoRef.current;
@@ -175,7 +203,7 @@ export default function ScanPage() {
       {/* Bottom Controls */}
       <div className="relative z-10 border-t border-[#C9A96E]/20 bg-[#0A0A0A]/90 px-5 pb-6 pt-5 backdrop-blur-xl">
         <div className="mx-auto max-w-xl">
-          <div className="flex items-center justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={handleCapture}
@@ -184,6 +212,18 @@ export default function ScanPage() {
             >
               {scanning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Scan className="h-4 w-4" />}
               {scanning ? "Identifying…" : "Identify Exhibit"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setUseFreeOnly((prev) => !prev)}
+              aria-pressed={useFreeOnly}
+              className={`border px-4 py-3.5 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider transition ${
+                useFreeOnly
+                  ? "border-[#C9A96E] bg-[#C9A96E]/15 text-[#C9A96E]"
+                  : "border-[#C9A96E]/25 text-[#F5F0E8]/60 hover:border-[#C9A96E]/60 hover:text-[#F5F0E8]"
+              }`}
+            >
+              {useFreeOnly ? "Free AI: On" : "Auto AI"}
             </button>
           </div>
 
@@ -229,7 +269,11 @@ export default function ScanPage() {
                   <span>{activeExhibit.code} · {activeExhibit.room}</span>
                   {matchMeta.confidence ? (
                     <span className="border border-[#C9A96E]/30 px-2 py-0.5 text-[10px] text-[#C9A96E]">
-                      {matchMeta.mode === "demo" ? "DEMO" : `${Math.round(matchMeta.confidence * 100)}%`}
+                      {matchMeta.mode === "demo"
+                        ? "DEMO"
+                        : matchMeta.mode === "local"
+                          ? `FREE AI · ${Math.round(matchMeta.confidence * 100)}%`
+                          : `${Math.round(matchMeta.confidence * 100)}%`}
                     </span>
                   ) : null}
                 </div>
