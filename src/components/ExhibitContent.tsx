@@ -13,10 +13,11 @@ export function ExhibitContent({ exhibit }: { exhibit: Exhibit }) {
 
   useEffect(() => {
     if (!has3d) return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("tab") === "3d") {
-      setTab("3d");
-    }
+    const timeout = window.setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "3d") setTab("3d");
+    }, 0);
+    return () => window.clearTimeout(timeout);
   }, [has3d]);
 
   const tabs: { id: Tab; label: string }[] = [
@@ -28,7 +29,7 @@ export function ExhibitContent({ exhibit }: { exhibit: Exhibit }) {
   return (
     <div>
       {/* Tabs */}
-      <div className="flex gap-1 border-b border-[#C9A96E]/15" role="tablist">
+      <div className="flex gap-1 border-b border-[#C99A45]/15" role="tablist">
         {tabs.map((t) => {
           const active = tab === t.id;
           return (
@@ -40,8 +41,8 @@ export function ExhibitContent({ exhibit }: { exhibit: Exhibit }) {
               onClick={() => setTab(t.id)}
               className={`border-b-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider transition ${
                 active
-                  ? "border-[#C9A96E] text-[#C9A96E]"
-                  : "border-transparent text-[#F5F0E8]/40 hover:text-[#F5F0E8]/70"
+                  ? "border-[#C99A45] text-[#C99A45]"
+                  : "border-transparent text-[#F2EEE7]/40 hover:text-[#F2EEE7]/70"
               }`}
             >
               {t.label}
@@ -54,23 +55,23 @@ export function ExhibitContent({ exhibit }: { exhibit: Exhibit }) {
       <div className="pt-6">
         {tab === "history" && (
           <div className="space-y-6">
-            <div className="space-y-3 text-sm font-light leading-relaxed text-[#F5F0E8]/75">
+            <div className="space-y-3 text-sm font-light leading-relaxed text-[#F2EEE7]/75">
               {exhibit.history.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="border-t border-[#C9A96E]/15 pt-5">
-              <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-widest text-[#C9A96E]/60">
+            <div className="border-t border-[#C99A45]/15 pt-5">
+              <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-widest text-[#C99A45]/60">
                 Key Timeline
               </p>
               <ul className="mt-4 space-y-3">
                 {exhibit.timeline.map((item) => (
                   <li key={item.year} className="flex gap-5 text-sm">
-                    <span className="w-20 shrink-0 font-[family-name:var(--font-mono)] text-xs font-medium text-[#C9A96E]">
+                    <span className="w-20 shrink-0 font-[family-name:var(--font-mono)] text-xs font-medium text-[#C99A45]">
                       {item.year}
                     </span>
-                    <span className="font-light text-[#F5F0E8]/65">{item.event}</span>
+                    <span className="font-light text-[#F2EEE7]/65">{item.event}</span>
                   </li>
                 ))}
               </ul>
@@ -82,15 +83,15 @@ export function ExhibitContent({ exhibit }: { exhibit: Exhibit }) {
           <div className="space-y-5">
             <AudioGuide script={exhibit.audioScript} duration={exhibit.audioDuration} />
 
-            <div className="border border-[#C9A96E]/20 bg-[#141210]">
-              <div className="border-b border-[#C9A96E]/10 px-4 py-2.5 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-widest text-[#C9A96E]/50">
+            <div className="border border-[#C99A45]/20 bg-[#141210]">
+              <div className="border-b border-[#C99A45]/10 px-4 py-2.5 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-widest text-[#C99A45]/50">
                 Close-Up Details
               </div>
-              <dl className="divide-y divide-[#C9A96E]/10">
+              <dl className="divide-y divide-[#C99A45]/10">
                 {exhibit.mediaFacts.map((fact) => (
                   <div key={fact.label} className="grid grid-cols-[120px_1fr] gap-4 px-4 py-3.5 text-sm">
-                    <dt className="font-medium text-[#F5F0E8]">{fact.label}</dt>
-                    <dd className="font-light text-[#F5F0E8]/60">{fact.detail}</dd>
+                    <dt className="font-medium text-[#F2EEE7]">{fact.label}</dt>
+                    <dd className="font-light text-[#F2EEE7]/60">{fact.detail}</dd>
                   </div>
                 ))}
               </dl>

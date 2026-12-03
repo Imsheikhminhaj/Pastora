@@ -10,23 +10,22 @@ type ViewerProps = {
 };
 
 export function ModelViewer({ src, sketchfabId, label }: ViewerProps) {
-  const [ready, setReady] = useState(false);
-
   const isSketchfab = !!sketchfabId;
+  const [ready, setReady] = useState(
+    () =>
+      isSketchfab ||
+      (typeof window !== "undefined" &&
+        typeof customElements !== "undefined" &&
+        !!customElements.get("model-viewer")),
+  );
   const iframeUrl = sketchfabId
     ? `https://sketchfab.com/models/${sketchfabId}/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark_link=0&ui_watermark=0`
     : null;
 
   useEffect(() => {
-    if (isSketchfab) {
-      setReady(true);
-      return;
-    }
+    if (isSketchfab) return;
     if (typeof window === "undefined") return;
-    if (customElements.get("model-viewer")) {
-      setReady(true);
-      return;
-    }
+    if (customElements.get("model-viewer")) return;
 
     const existing = document.querySelector<HTMLScriptElement>(
       'script[data-model-viewer="true"]',
@@ -46,7 +45,7 @@ export function ModelViewer({ src, sketchfabId, label }: ViewerProps) {
   }, [isSketchfab]);
 
   return (
-    <div className="border border-[#C9A96E]/20 bg-[#141210]">
+    <div className="border border-[#C99A45]/20 bg-[#141210]">
       <div className="relative h-[380px] w-full bg-[#0F0E0C]">
         {ready ? (
           isSketchfab && iframeUrl ? (
@@ -69,15 +68,15 @@ export function ModelViewer({ src, sketchfabId, label }: ViewerProps) {
             })
           ) : null
         ) : (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-xs text-[#F5F0E8]/40">
-            <Box className="h-5 w-5 text-[#C9A96E]/50" />
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-xs text-[#F2EEE7]/40">
+            <Box className="h-5 w-5 text-[#C99A45]/50" />
             <span>Loading interactive 3D viewer…</span>
           </div>
         )}
       </div>
-      <div className="flex items-center justify-between border-t border-[#C9A96E]/10 px-4 py-2.5 text-[11px]">
-        <span className="text-[#F5F0E8]/50">{label}</span>
-        <span className="font-[family-name:var(--font-mono)] text-[#C9A96E]/50">
+      <div className="flex items-center justify-between border-t border-[#C99A45]/10 px-4 py-2.5 text-[11px]">
+        <span className="text-[#F2EEE7]/50">{label}</span>
+        <span className="font-[family-name:var(--font-mono)] text-[#C99A45]/50">
           Drag to orbit · Pinch to zoom
         </span>
       </div>

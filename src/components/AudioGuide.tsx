@@ -11,15 +11,16 @@ export function AudioGuide({
   duration: string;
 }) {
   const [status, setStatus] = useState<"idle" | "playing" | "paused">("idle");
-  const [supported, setSupported] = useState(true);
+  const [supported] = useState(
+    () => typeof window !== "undefined" && "speechSynthesis" in window,
+  );
 
   useEffect(() => {
-    setSupported(typeof window !== "undefined" && "speechSynthesis" in window);
     return () => {
       if (typeof window !== "undefined" && "speechSynthesis" in window)
         window.speechSynthesis.cancel();
     };
-  }, [script]);
+  }, []);
 
   const togglePlay = () => {
     if (!supported) return;
@@ -42,7 +43,7 @@ export function AudioGuide({
   };
 
   return (
-    <div className="border border-[#C9A96E]/20 bg-[#141210]">
+    <div className="border border-[#C99A45]/20 bg-[#141210]">
       <div className="flex items-center justify-between gap-3 px-4 py-3.5">
         <div className="flex items-center gap-3">
           <button
@@ -50,7 +51,7 @@ export function AudioGuide({
             onClick={togglePlay}
             disabled={!supported}
             aria-label={status === "playing" ? "Pause audio guide" : "Play audio guide"}
-            className="flex h-10 w-10 items-center justify-center bg-[#C9A96E] text-[#0A0A0A] transition hover:bg-[#D4B87A] disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center bg-[#C99A45] text-[#0B0B0B] transition hover:bg-[#D8AD5C] disabled:opacity-40"
           >
             {status === "playing" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           </button>
@@ -60,18 +61,18 @@ export function AudioGuide({
               type="button"
               onClick={stop}
               aria-label="Stop audio guide"
-              className="flex h-10 w-10 items-center justify-center border border-[#C9A96E]/30 text-[#F5F0E8]/70 transition hover:border-[#C9A96E]"
+              className="flex h-10 w-10 items-center justify-center border border-[#C99A45]/30 text-[#F2EEE7]/70 transition hover:border-[#C99A45]"
             >
               <Square className="h-3.5 w-3.5" />
             </button>
           )}
 
           <div>
-            <p className="flex items-center gap-1.5 text-sm font-medium text-[#F5F0E8]">
-              <Volume2 className="h-3.5 w-3.5 text-[#C9A96E]" />
+            <p className="flex items-center gap-1.5 text-sm font-medium text-[#F2EEE7]">
+              <Volume2 className="h-3.5 w-3.5 text-[#C99A45]" />
               Curator Audio Guide
             </p>
-            <p className="font-[family-name:var(--font-mono)] text-[11px] text-[#F5F0E8]/40">
+            <p className="font-[family-name:var(--font-mono)] text-[11px] text-[#F2EEE7]/40">
               {supported
                 ? status === "playing"
                   ? "Playing narration…"
@@ -84,7 +85,7 @@ export function AudioGuide({
         </div>
       </div>
 
-      <p className="border-t border-[#C9A96E]/10 px-4 py-3.5 text-sm font-light leading-relaxed text-[#F5F0E8]/65">
+      <p className="border-t border-[#C99A45]/10 px-4 py-3.5 text-sm font-light leading-relaxed text-[#F2EEE7]/65">
         &ldquo;{script}&rdquo;
       </p>
     </div>

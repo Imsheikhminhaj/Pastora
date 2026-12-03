@@ -1,102 +1,49 @@
 import Link from "next/link";
-import { ArrowUpRight, Compass, Globe, ShieldCheck } from "lucide-react";
-
-const PILLARS = [
-  {
-    icon: Compass,
-    title: "Zero-Barrier Access",
-    desc: "Works directly inside any smartphone browser—no app downloads, tickets, or rental headsets required.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Privacy-First Vision AI",
-    desc: "Built-in Free On-Device recognition identifies artifacts locally right on your phone without third-party tracking.",
-  },
-  {
-    icon: Globe,
-    title: "Open Heritage Storytelling",
-    desc: "Pairs archival provenance, spoken audio guides, and interactive 3D reconstructions across 10 world wings.",
-  },
-];
+import { ArrowUpRight } from "lucide-react";
 
 export function AboutSection() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-16 border-b border-[#23211D] bg-[#0B0B0B] text-[#F2EEE7]"
+      className="scroll-mt-16 border-b border-[#23211D] bg-[#0F0E0C] text-[#F2EEE7]"
     >
-      <div className="mx-auto grid max-w-5xl gap-12 px-6 py-16 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-        {/* Left: Editorial About Us Story */}
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_0.7fr] lg:items-end lg:gap-20 lg:px-10">
         <div>
-          <p className="flex items-center gap-3 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.28em] text-[#C99A45]">
-            <span className="inline-block h-px w-6 bg-[#C99A45]" />
-            About Us · Curatorial Mission
-          </p>
-
+          <p className="text-xs tracking-wide text-[#C99A45]">A little more context</p>
           <h2
             id="about-heading"
-            className="mt-4 font-[family-name:var(--font-serif)] text-3xl font-medium leading-tight tracking-tight text-[#F2EEE7] sm:text-4xl"
+            className="mt-3 max-w-2xl font-[family-name:var(--font-serif)] text-3xl font-normal leading-tight tracking-tight sm:text-4xl"
           >
-            Bringing the world&apos;s galleries to life from the palm of your
-            hand.
+            Good looking takes time. We help you spend it well.
           </h2>
-
-          <div className="mt-6 space-y-4 text-sm font-light leading-relaxed text-[#F2EEE7]/75 sm:text-base">
-            <p>
-              Museums preserve millennia of human ingenuity, yet small wall
-              placards rarely capture the drama, craft, and human stories
-              behind an artifact. We created <strong className="font-medium text-[#F2EEE7]">Pastora</strong> to
-              turn every smartphone into an intelligent, distraction-free museum
-              companion.
-            </p>
-            <p>
-              Instead of waiting in audio-guide queues or searching crowded
-              catalogs, visitors simply point their camera at an exhibit to
-              unlock historical context, narrated audio commentary, close-up
-              material notes, and interactive 3D models—spanning 70 curated
-              treasures from Ancient Egypt and Indian Heritage to the
-              Renaissance and Modern Art.
-            </p>
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-[#23211D] pt-6">
-            <Link
-              href="/scan"
-              className="group inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.16em] text-[#C99A45] transition hover:text-[#D8AD5C]"
-            >
-              Try Camera Companion
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-            <Link
-              href="/timeline"
-              className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.16em] text-[#858585] transition hover:text-[#F2EEE7]"
-            >
-              Browse Full Timeline
-            </Link>
-          </div>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#A8A398] sm:text-base">
+            Pastora is a small companion for exploring museum objects. Find an
+            artifact, get to know its history, and notice the details that can
+            be easy to miss in a gallery.
+          </p>
         </div>
 
-        {/* Right: Mission Pillars */}
-        <div className="divide-y divide-[#23211D] border border-[#23211D] bg-[#111111]">
-          {PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div key={pillar.title} className="p-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center border border-[#C99A45]/35 bg-[#C99A45]/10">
-                    <Icon className="h-4 w-4 text-[#C99A45]" />
-                  </span>
-                  <h3 className="font-[family-name:var(--font-serif)] text-lg font-medium text-[#F2EEE7]">
-                    {pillar.title}
-                  </h3>
-                </div>
-                <p className="mt-2.5 text-sm font-light leading-relaxed text-[#858585]">
-                  {pillar.desc}
-                </p>
-              </div>
-            );
-          })}
+        <div className="border-t border-[#2A2722] pt-5">
+          <p className="max-w-lg text-sm leading-6 text-[#A8A398]">
+            Browse at your own pace, listen to narration, or open a 3D view where
+            one is available. The camera guide can also identify supported
+            objects.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+            <Link
+              href="/timeline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#C99A45] hover:text-[#D8AD5C]"
+            >
+              Browse the timeline <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/scan"
+              className="inline-flex items-center gap-1.5 text-sm text-[#A8A398] hover:text-[#F2EEE7]"
+            >
+              Try the camera guide <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

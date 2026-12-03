@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
-      <body className="font-[family-name:var(--font-sans)] antialiased selection:bg-[#C9A96E] selection:text-[#0A0A0A]">
+      <body className="font-[family-name:var(--font-sans)] antialiased selection:bg-[#C99A45] selection:text-[#0B0B0B]">
         {children}
       </body>
     </html>

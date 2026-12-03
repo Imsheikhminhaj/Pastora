@@ -8,7 +8,6 @@ import { ArrowUpRight, Box, Camera, Landmark, Menu, Search, X } from "lucide-rea
 import { EXHIBITS } from "@/data/exhibits";
 
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
   { label: "Explore", href: "/#explore-ancient-egypt" },
   { label: "Collections", href: "/#collection", pill: true },
   { label: "Timeline", href: "/timeline" },
@@ -43,7 +42,6 @@ export function Navbar() {
       const id = setTimeout(() => inputRef.current?.focus(), 20);
       return () => clearTimeout(id);
     }
-    setQuery("");
   }, [searchOpen]);
 
   const results = useMemo(() => {
@@ -61,14 +59,24 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#23211D] bg-[#0B0B0B]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+      <header
+        className="sticky top-0 z-40 isolate border-b border-[#343026] bg-[#0B0B0B]"
+        style={{ backgroundColor: "#0B0B0B" }}
+      >
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-10">
           {/* Left: Brand */}
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2.5 text-[#F2EEE7] transition hover:opacity-90"
+            scroll
+            aria-label="Pastora home"
+            onClick={() => {
+              if (pathname === "/") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className="flex shrink-0 items-center gap-2.5 text-[#F2EEE7] transition hover:opacity-75"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C99A45]/40 bg-[#C99A45]/10">
+            <span className="flex h-8 w-8 items-center justify-center border border-[#C99A45]/30 bg-[#C99A45]/10">
               <Landmark className="h-4 w-4 text-[#C99A45]" />
             </span>
             <span className="font-[family-name:var(--font-serif)] text-xl font-semibold tracking-tight">
@@ -90,10 +98,10 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+                  className={`px-3.5 py-2 text-sm font-medium transition ${
                     isActive
-                      ? "bg-[#C99A45]/15 text-[#C99A45]"
-                      : "text-[#F2EEE7]/75 hover:bg-white/5 hover:text-[#F2EEE7]"
+                      ? "text-[#C99A45] underline decoration-[#D8AD5C] underline-offset-[9px]"
+                      : "text-[#F2EEE7] hover:text-[#C99A45]"
                   }`}
                 >
                   {item.label}
@@ -103,7 +111,7 @@ export function Navbar() {
 
             <Link
               href="/scan"
-              className="ml-1.5 inline-flex items-center gap-1.5 rounded-lg bg-[#C99A45] px-4 py-2 text-sm font-semibold text-[#0B0B0B] transition hover:bg-[#D8AD5C]"
+              className="ml-1.5 inline-flex items-center gap-1.5 bg-[#C99A45] px-4 py-2 text-sm font-medium text-[#0B0B0B] transition hover:bg-[#D8AD5C]"
             >
               <Camera className="h-3.5 w-3.5" />
               Scan
@@ -116,11 +124,11 @@ export function Navbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search exhibits"
-              className="hidden items-center gap-3 rounded-xl border border-[#2A2722] bg-[#121212] px-3.5 py-2 text-sm text-[#858585] transition hover:border-[#C99A45]/45 hover:text-[#F2EEE7] sm:flex"
+              className="hidden items-center gap-3 border-b border-[#2A2722] bg-transparent px-2 py-2 text-sm text-[#858585] transition hover:border-[#C99A45] hover:text-[#F2EEE7] sm:flex"
             >
               <Search className="h-4 w-4 shrink-0 text-[#858585]" />
               <span className="pr-4 text-xs sm:text-sm">Search exhibits…</span>
-              <kbd className="rounded border border-[#2A2722] bg-[#0B0B0B] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[10px] text-[#858585]">
+              <kbd className="border border-[#2A2722] bg-[#0B0B0B] px-1.5 py-0.5 text-[10px] text-[#858585]">
                 ⌘K
               </kbd>
             </button>
@@ -129,14 +137,14 @@ export function Navbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search exhibits"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2A2722] bg-[#121212] text-[#F2EEE7]/80 transition hover:border-[#C99A45]/50 hover:text-[#C99A45] sm:hidden"
+              className="flex h-9 w-9 items-center justify-center border border-[#2A2722] bg-[#111111] text-[#F2EEE7]/80 transition hover:border-[#C99A45]/50 hover:text-[#C99A45] sm:hidden"
             >
               <Search className="h-4 w-4" />
             </button>
 
             <Link
               href="/scan"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#C99A45] px-3 py-2 text-xs font-semibold text-[#0B0B0B] transition hover:bg-[#D8AD5C] lg:hidden"
+              className="inline-flex items-center gap-1.5 bg-[#C99A45] px-3 py-2 text-xs font-medium text-[#0B0B0B] transition hover:bg-[#D8AD5C] lg:hidden"
             >
               <Camera className="h-3.5 w-3.5" />
               Scan
@@ -147,7 +155,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2A2722] bg-[#121212] text-[#F2EEE7]/80 transition hover:border-[#C99A45]/50 hover:text-[#C99A45] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center border border-[#2A2722] bg-[#111111] text-[#F2EEE7]/80 transition hover:border-[#C99A45]/50 hover:text-[#C99A45] lg:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -163,7 +171,7 @@ export function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#F2EEE7]/85 transition hover:bg-[#C99A45]/10 hover:text-[#C99A45]"
+                  className="px-3 py-2.5 text-sm font-medium text-[#F2EEE7]/85 transition hover:bg-[#C99A45]/10 hover:text-[#C99A45]"
                 >
                   {item.label}
                 </Link>
@@ -183,7 +191,7 @@ export function Navbar() {
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#C99A45]/35 bg-[#111111] shadow-2xl"
+            className="w-full max-w-xl overflow-hidden border border-[#2A2722] bg-[#111111] shadow-[0_20px_70px_rgba(35,42,32,0.18)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-[#23211D] px-4 py-3.5">
@@ -225,7 +233,7 @@ export function Navbar() {
                     onClick={() => setSearchOpen(false)}
                     className="flex items-center gap-4 px-4 py-3 transition hover:bg-[#C99A45]/10"
                   >
-                    <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded border border-[#23211D] bg-[#0B0B0B]">
+                    <div className="relative h-12 w-10 shrink-0 overflow-hidden border border-[#23211D] bg-[#0B0B0B]">
                       {exhibit.imageUrl && (
                         <Image
                           src={exhibit.imageUrl}

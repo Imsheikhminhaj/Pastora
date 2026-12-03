@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpRight, Camera, Loader2, Upload, X, Scan } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Loader2, Upload, X, Scan } from "lucide-react";
 import { EXHIBITS, getExhibitById, type Exhibit } from "@/data/exhibits";
 import { ExhibitContent } from "@/components/ExhibitContent";
 import { identifyWithFreeLocalAI } from "@/lib/localVision";
@@ -259,16 +259,16 @@ export default function ScanPage() {
           role="dialog"
           aria-modal="true"
           aria-label={activeExhibit.title}
-          className="fixed inset-x-0 bottom-0 z-30 max-h-[85dvh] overflow-y-auto border-t-2 border-[#C9A96E]/40 bg-[#0F0E0C] text-[#F5F0E8] shadow-[0_-20px_60px_rgba(0,0,0,.7)]"
+          className="fixed inset-x-0 bottom-0 z-30 max-h-[85dvh] overflow-y-auto border-t-2 border-[#C99A45]/50 bg-[#0B0B0B] text-[#F2EEE7] shadow-[0_-20px_60px_rgba(0,0,0,.35)]"
         >
           <div className="mx-auto max-w-2xl px-5 py-6">
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#C9A96E]/15 pb-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#23211D] pb-5">
               <div>
-                <div className="flex flex-wrap items-center gap-2.5 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#F5F0E8]/40">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#858585]">
                   <span>{activeExhibit.code} · {activeExhibit.room}</span>
                   {matchMeta.confidence ? (
-                    <span className="border border-[#C9A96E]/30 px-2 py-0.5 text-[10px] text-[#C9A96E]">
+                    <span className="border border-[#C99A45]/30 px-2 py-0.5 text-[10px] text-[#C99A45]">
                       {matchMeta.mode === "demo"
                         ? "DEMO"
                         : matchMeta.mode === "local"
@@ -280,16 +280,16 @@ export default function ScanPage() {
                 <h2 className="mt-2 font-[family-name:var(--font-serif)] text-2xl font-medium tracking-tight sm:text-3xl">
                   {activeExhibit.title}
                 </h2>
-                <p className="mt-1 text-sm font-light text-[#F5F0E8]/50">{activeExhibit.era}</p>
+                <p className="mt-1 text-sm text-[#858585]">{activeExhibit.era}</p>
                 {matchMeta.reason && (
-                  <p className="mt-2 text-xs text-[#C9A96E]/70">{matchMeta.reason}</p>
+                  <p className="mt-2 text-xs text-[#C99A45]">{matchMeta.reason}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => setActiveExhibit(null)}
                 aria-label="Close exhibit sheet"
-                className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#C9A96E]/25 text-[#F5F0E8]/60 transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#2A2722] text-[#858585] transition hover:border-[#C99A45] hover:text-[#C99A45]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -299,17 +299,17 @@ export default function ScanPage() {
               <ExhibitContent exhibit={activeExhibit} />
             </div>
 
-            <div className="mt-7 flex items-center justify-between border-t border-[#C9A96E]/15 pt-5">
+            <div className="mt-7 flex items-center justify-between border-t border-[#23211D] pt-5">
               <button
                 type="button"
                 onClick={() => setActiveExhibit(null)}
-                className="text-xs font-medium uppercase tracking-wider text-[#F5F0E8]/40 transition hover:text-[#C9A96E]"
+                className="text-xs font-medium text-[#858585] transition hover:text-[#C99A45]"
               >
                 ← Scan Another
               </button>
               <Link
                 href={`/exhibit/${activeExhibit.id}`}
-                className="flex items-center gap-2 bg-[#C9A96E] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0A0A0A] transition hover:bg-[#D4B87A]"
+                className="flex items-center gap-2 bg-[#C99A45] px-5 py-2.5 text-xs font-medium text-[#0B0B0B] transition hover:bg-[#D8AD5C]"
               >
                 Full Page
                 <ArrowUpRight className="h-3.5 w-3.5" />

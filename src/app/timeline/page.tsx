@@ -24,29 +24,28 @@ export default function TimelinePage() {
     <main className="min-h-screen bg-[#0B0B0B] text-[#F2EEE7]">
       <Navbar />
 
-      <section className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-        <div className="border-b border-[#C99A45]/25 pb-8">
-          <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.28em] text-[#C99A45]">
+      <section className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="border-b border-[#23211D] pb-7">
+          <p className="text-xs tracking-wide text-[#C99A45]">
             Chronological Archive · 2500 BCE – 1969 CE
           </p>
-          <h1 className="mt-4 font-[family-name:var(--font-serif)] text-4xl font-medium tracking-tight sm:text-5xl">
+          <h1 className="mt-3 font-[family-name:var(--font-serif)] text-4xl font-normal tracking-tight sm:text-5xl">
             Historical Timeline
           </h1>
-          <p className="mt-3 text-sm font-light leading-relaxed text-[#858585] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#A8A398] sm:text-base">
             All {chronological.length} exhibits ordered chronologically from Indus Valley and Old Kingdom stone to Apollo 11 spaceflight.
           </p>
         </div>
 
-        <ol className="relative mt-10 space-y-6 border-l border-[#23211D] pl-6 sm:pl-8">
+        <ol className="mt-7 divide-y divide-[#23211D] border-y border-[#23211D]">
           {chronological.map((exhibit) => (
-            <li key={exhibit.id} className="relative">
-              <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-[#C99A45] bg-[#0B0B0B] sm:-left-[37px]" />
+            <li key={exhibit.id}>
               <Link
                 href={`/exhibit/${exhibit.id}`}
-                className="group block border border-[#23211D] bg-[#111111] p-5 transition hover:border-[#C99A45]/55"
+                className="group grid gap-2 py-4 transition-colors hover:bg-[#0F0E0C]/65 sm:grid-cols-[150px_1fr_auto] sm:items-center sm:gap-5 sm:px-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.16em] text-[#C99A45]">
+                  <span className="text-xs text-[#C99A45]">
                     {exhibit.era}
                   </span>
                   <div className="flex items-center gap-2">
@@ -59,10 +58,10 @@ export default function TimelinePage() {
                     <ArrowUpRight className="h-4 w-4 text-[#858585] transition group-hover:text-[#C99A45]" />
                   </div>
                 </div>
-                <h2 className="mt-2 font-[family-name:var(--font-serif)] text-xl font-medium text-[#F2EEE7] transition group-hover:text-[#C99A45]">
+                <h2 className="font-[family-name:var(--font-serif)] text-xl font-medium text-[#F2EEE7] transition group-hover:text-[#C99A45]">
                   {exhibit.title}
                 </h2>
-                <p className="mt-1 text-xs text-[#858585]">
+                <p className="text-xs text-[#858585]">
                   {exhibit.category} · {exhibit.origin} · {exhibit.room}
                 </p>
               </Link>
